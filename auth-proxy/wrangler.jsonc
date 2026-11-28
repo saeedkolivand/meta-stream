@@ -5,5 +5,7 @@
   "main": "index.js",
   "compatibility_date": "2026-10-01",
   // One level under iamsaeed.dev so Universal SSL covers it. Apps: PlatformConfig.authProxy / AUTH_PROXY.
-  "routes": [{ "pattern": "metastream-auth.iamsaeed.dev", "custom_domain": true }]
+  "routes": [{ "pattern": "metastream-auth.iamsaeed.dev", "custom_domain": true }],
+  // Per client IP, per Cloudflare location. An app only hits this on sign-in and token refresh.
+  "ratelimits": [{ "name": "LIMITER", "namespace_id": "4401", "simple": { "limit": 10, "period": 60 } }]
 }

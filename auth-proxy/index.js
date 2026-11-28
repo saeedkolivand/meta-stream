@@ -9,6 +9,8 @@ export default {
   async fetch(req, env) {
     const [, name, tail] = new URL(req.url).pathname.split("/");
     if (req.method !== "POST" || tail !== "token" || !UPSTREAM[name]) return new Response("not found", { status: 404 });
+    const { success } = await env.LIMITER.limit({ key: req.headers.get("cf-connecting-ip") ?? "unknown" });
+    if (!success) return new Response('{"error":"rate_limited"}', { status: 429, headers: { "retry-after": "60" } });
     const form = new URLSearchParams(await req.text());
     if (!["authorization_code", "refresh_token"].includes(form.get("grant_type"))) {
       return new Response('{"error":"unsupported_grant_type"}', { status: 400 });
