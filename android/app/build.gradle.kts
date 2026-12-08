@@ -3,7 +3,7 @@ plugins {
     id("io.sentry.android.gradle")
 }
 
-// Crash reports from testers' phones (Java, native, ANR). The DSN is in the manifest; the token only uploads R8 mappings
+// Crash reports from testers' phones (Java, native, ANR). DSN: SENTRY_DSN secret; the token only uploads R8 mappings
 // so stack traces come back readable. No token (local builds): no upload, the build still works.
 sentry {
     org.set("ai-job-hunter-app")
@@ -27,6 +27,8 @@ android {
         // Meta DAT credentials; empty is fine with Developer Mode on.
         manifestPlaceholders["mwdat_application_id"] = localProperty("mwdat_application_id")
         manifestPlaceholders["mwdat_client_token"] = localProperty("mwdat_client_token")
+        // Empty disables Sentry: keeps forks' crashes out of our project.
+        manifestPlaceholders["sentry_dsn"] = credential("SENTRY_DSN")
     }
 
     // One APK per ABI: arm64 for modern phones, armeabi-v7a for 32-bit ones, x86_64 for the emulator.
