@@ -8,7 +8,6 @@ import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.FrameLayout
-import com.pedro.encoder.input.gl.render.filters.`object`.ViewSurfaceFilterRender
 import org.json.JSONObject
 
 // OBS's default browser source css: transparent page, no scrollbars.
@@ -17,7 +16,7 @@ private const val DEFAULT_CSS = "body { background-color: rgba(0, 0, 0, 0); marg
 private fun httpOnly(url: String) = url.startsWith("http://") || url.startsWith("https://")
 
 /**
- * All browser sources of a scene in one output-sized view, drawn by a single ViewSurfaceFilterRender.
+ * All browser sources of a scene in one output-sized view, drawn by a single ViewFilterRender.
  * Each WebView keeps its OBS pixel size (so the page lays out like in OBS) and is scaled/moved into place with view transforms.
  * Locked down: http(s) pages only, no file access, no JavaScript bridges; URLs are never logged.
  */
@@ -75,7 +74,7 @@ class BrowserOverlay(private val ctx: Context, outW: Int, outH: Int) {
         v.loadUrl(url)
     }
 
-    fun filter() = ViewSurfaceFilterRender().also { it.setView(root) }
+    fun filter() = ViewFilterRender(root)
 
     fun destroy() {
         root.removeAllViews()
