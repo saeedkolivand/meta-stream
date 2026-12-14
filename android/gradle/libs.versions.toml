@@ -7,13 +7,13 @@ activityCompose = "1.13.0"
 composeBom = "2026.12.00"
 lifecycle = "2.10.0"
 rootencoder = "2.8.1"
-mwdat = "1.1.0"
+mwdat = "1.1.1"
 okhttp = "5.5.1"
 carApp = "1.7.0"
 ktlint = "14.2.0"
 junit = "4.13.2"
 orgJson = "20260814"
-sentry = "6.28.0" # Gradle plugin; it adds the matching sentry-android SDK
+sentry = "6.29.0" # Gradle plugin; it adds the matching sentry-android SDK
 
 [libraries]
 uvcandroid = { group = "com.herohan", name = "UVCAndroid", version.ref = "uvcandroid" }
@@ -40,7 +40,7 @@ org-json = { group = "org.json", name = "json", version.ref = "orgJson" }
 mlkit-face = { group = "com.google.android.gms", name = "play-services-mlkit-face-detection", version = "17.1.0" }
 mlkit-text = { group = "com.google.android.gms", name = "play-services-mlkit-text-recognition", version = "19.0.2" }
 mlkit-barcode = { group = "com.google.android.gms", name = "play-services-mlkit-barcode-scanning", version = "18.3.1" }
-mlkit-genai-prompt = { group = "com.google.mlkit", name = "genai-prompt", version = "1.0.0-beta5" } # Gemini Nano: AI chat moderation
+mlkit-genai-prompt = { group = "com.google.mlkit", name = "genai-prompt", version = "1.0.0" } # Gemini Nano: AI chat moderation
 okhttp = { group = "com.squareup.okhttp3", name = "okhttp", version.ref = "okhttp" }
 # build-logic classpath (convention plugins)
 android-gradle-plugin = { group = "com.android.tools.build", name = "gradle", version.ref = "agp" }
